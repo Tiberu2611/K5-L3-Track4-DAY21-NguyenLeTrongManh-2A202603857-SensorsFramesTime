@@ -4,7 +4,8 @@
 
 | Công cụ | Dùng cho việc gì | Chỗ AI gợi ý sai và cách bạn phát hiện |
 |---|---|---|
-| OpenAI Codex | Hỗ trợ viết sáu dự đoán, giải thích B1–B4, chạy các phép kiểm tra và soạn báo cáo từ số đo của log cá nhân. | Câu “cọc xa gấp đôi sẽ lệch khoảng một nửa số pixel” trong dự đoán 3 dễ gây hiểu nhầm nếu áp dụng cho độ lệch tổng. Kết quả CP4 cho thấy chỉ thành phần tịnh tiến giảm theo 1/Z. Tổng độ lệch còn có thành phần góc và hai thành phần trái dấu trên log này. |
+| Claude Code (Claude Opus 5.5 và Sonnet 5.5) | Đọc và tóm tắt repo, hướng dẫn cài và chạy. Viết 21 hàm TODO và sửa 4 lỗi B1–B4 trong `starter/`. Chạy test, `run.py all`, `evaluate.py`. Giải thích code, tóm tắt số đo cho báo cáo và rà soát hồ sơ nộp. | Claude cho rằng ảnh vuông luôn che lỗi B1 vì `cx = cy`. Mình nhờ Codex kiểm tra bằng một ảnh vuông 640 × 640 với `cx = 310`, `cy = 325` và `fx = fy = 800`. Với pixel (400, 400), công thức đúng cho x = (400 − 310)/800 = 0,1125. Khi hoán đổi cx và cy, x thành (400 − 325)/800 = 0,09375. Vậy ảnh vuông vẫn phát hiện được lỗi khi hai tọa độ tâm quang học khác nhau. |
+| OpenAI Codex | Cung cấp nội dung tham khảo về ảnh hưởng của khoảng cách và vận tốc đến độ lệch giữa LiDAR và camera. Hỗ trợ đối chiếu báo cáo với số đo trên log cá nhân. | Nhận xét “cọc xa gấp đôi thì lệch khoảng một nửa số pixel” chỉ áp dụng cho thành phần tịnh tiến ngang. Ở CP4, cọc gần lệch trái 14,03 px còn cọc xa lệch trái 17,19 px vì thành phần góc và thành phần tịnh tiến trái dấu. |
 
 Một phép kiểm tra độc lập cho kết quả CP5 là lấy độ dịch của cọc chia cho tốc độ thay vì dùng sai số pixel. Ở S1, 0,15101 m / 1,50041 m/s cho khoảng 100,65 ms. Ở S2, 0,07627 m / 0,75066 m/s cho khoảng 101,60 ms. Hai phép tính từ quỹ đạo đều gần giá trị 100,5 ms tìm bằng tái chiếu. [Số liệu dùng để kiểm tra](../results/cp5_time.json)
 
